@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Электронный образовательный ресурс · Аттестация персонала</title>
+<style>
+:root{
+  --bg:#e6f4ff; --panel:#ffffff; --line:#a3d3f0;
+  --accent:#0b7fc4; --accent-2:#3fa4dd; --accent-dark:#06436b;
+  --soft:#d2eaff; --text:#0a2436; --muted:#2c5a78;
+  --ok:#0d7a4d; --err:#c23b18;
+  --radius:18px; --shadow:0 10px 30px rgba(11,127,196,.18);
+  --topbar-h:64px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.68;font-size:16.5px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* ---------- TOPBAR ---------- */
+.topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);
+  backdrop-filter:blur(9px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:18px;height:var(--topbar-h);position:relative;z-index:2}
+.brand{font-weight:900;color:var(--accent-dark);white-space:nowrap;display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}
+.brand .dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,#69bdec,#0b7fc4)}
+.nav{display:flex;gap:3px;overflow-x:auto;flex:1;scrollbar-width:none;position:relative;z-index:3}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--muted);text-decoration:none;font-size:13.5px;padding:6px 10px;border-radius:10px;
+  white-space:nowrap;transition:.2s;font-weight:700;position:relative;z-index:4;cursor:pointer}
+.nav a:hover{background:var(--soft);color:var(--accent-dark)}
+.nav a.active{background:var(--soft);color:var(--accent-dark)}
+.progress-mini{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);white-space:nowrap;font-weight:800}
+.pbar{width:90px;height:8px;background:var(--soft);border-radius:99px;overflow:hidden}
+#pbarFill{height:100%;width:0;background:linear-gradient(90deg,#69bdec,#0b7fc4);transition:width .45s ease}
+
+/* ---------- HERO ---------- */
+.hero{background:
+  radial-gradient(1100px 380px at 15% -10%, #c9e9ff 0%, transparent 62%),
+  linear-gradient(180deg,#dff1ff 0%, #ffffff 100%);
+  padding:74px 0 62px;border-bottom:1px solid var(--line)}
+.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:12.5px;color:var(--accent);font-weight:900;margin:0 0 16px}
+.hero h1{font-size:clamp(26px,4vw,44px);line-height:1.18;margin:0 0 18px;color:#062c44;letter-spacing:-.5px;font-weight:900}
+.lead{font-size:17.5px;color:#17415c;max-width:780px;margin:0 0 26px;font-weight:600}
+.author-card{display:inline-flex;gap:26px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);
+  border-radius:16px;padding:16px 24px;box-shadow:var(--shadow);margin-bottom:28px}
+.author-card .label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:900}
+.author-card strong{font-size:17px;color:#062c44}
+
+/* ---------- SECTIONS ---------- */
+section.block{padding:52px 0;scroll-margin-top:calc(var(--topbar-h) + 12px)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:28px 30px;margin-bottom:22px}
+h2.sec-title{font-size:clamp(21px,3vw,29px);margin:0 0 8px;color:#062c44;display:flex;align-items:center;gap:13px;line-height:1.25;font-weight:900}
+.num-badge{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#c9e9ff,#8fcdf3);
+  color:var(--accent-dark);display:grid;place-items:center;font-size:17px;font-weight:900;flex:none}
+.sec-sub{color:#1f5273;margin:0 0 22px;font-size:15.5px;font-weight:700}
+h3{color:#075a8c;font-size:18px;margin:26px 0 10px;font-weight:900}
+h3:first-of-type{margin-top:8px}
+ul.clean{margin:0 0 12px;padding-left:20px}
+ul.clean li{margin-bottom:8px}
+ol.clean{margin:0 0 12px;padding-left:22px}
+ol.clean li{margin-bottom:8px}
+.note{background:linear-gradient(135deg,#d2efff,#f0faff);border-left:4px solid var(--accent);
+  border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0;font-size:15.5px;color:#0d3a56}
+.note b{color:var(--accent-dark)}
+.tag{display:inline-block;background:#c6e7ff;color:#06436b;border:1px solid #a3d3f0;border-radius:8px;
+  padding:2px 9px;font-size:13px;font-weight:900;margin:0 4px 4px 0}
+
+/* ---------- GAME ---------- */
+.game{background:linear-gradient(180deg,#e2f3ff,#ffffff);border:1.5px dashed #6fb8e6;
+  border-radius:var(--radius);padding:22px 24px;margin-top:26px}
+.game-head{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--accent-dark);
+  margin-bottom:16px;font-size:16px;flex-wrap:wrap}
+.badge{margin-left:auto;font-size:12.5px;font-weight:900;padding:4px 12px;border-radius:99px;
+  background:#dcecf9;color:#2c5a78;transition:.3s}
+.badge.done{background:#c9f5dd;color:#0d6b43}
+.tf-item{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;background:#fff}
+.tf-item p{margin:0 0 10px}
+.tf-btns{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid #7cc1ec;background:#fff;color:var(--accent-dark);padding:7px 18px;
+  border-radius:10px;cursor:pointer;font-size:14px;font-weight:900;transition:.18s;font-family:inherit}
+.chip:hover{background:#e8f6ff}
+.chip.active-ok{background:#d2f7e4;border-color:#5bcc95;color:#0d6b43}
+.chip.active-bad{background:#fbdcd2;border-color:#ec9478;color:#a33517}
+.chip.miss{border-style:dashed;border-color:#dfa82c;background:#fff6df}
+.chip:disabled{cursor:default}
+.fb{margin-top:9px;font-size:14.5px;color:#2c5a78}
+.fb.ok{color:#0d6b43;font-weight:800}
+.fb.bad{color:var(--err);font-weight:800}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.opt{text-align:left;border:1.5px solid #a3d3f0;background:#fff;border-radius:10px;padding:9px 15px;
+  cursor:pointer;font-size:15px;color:var(--text);font-family:inherit;transition:.18s}
+.opt:hover{background:#e8f6ff}
+.opt.active-ok{background:#d2f7e4;border-color:#5bcc95;color:#0d6b43}
+.opt.active-bad{background:#fbdcd2;border-color:#ec9478;color:#a33517}
+.opt:disabled{cursor:default}
+
+/* ordering */
+.order-list{display:flex;flex-direction:column;gap:10px}
+.order-item{cursor:pointer;display:flex;gap:12px;align-items:center;background:#fff;
+  border:1.5px solid var(--line);border-radius:12px;padding:12px 15px;transition:.18s;font-size:15px}
+.order-item:hover{border-color:var(--accent-2);background:#f0faff}
+.order-item .idx{width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--accent-dark);
+  display:grid;place-items:center;font-size:13px;font-weight:900;flex:none}
+.order-item.picked{border-color:var(--accent);background:#d2efff}
+.order-item.picked .idx{background:linear-gradient(135deg,#3fa4dd,#0b7fc4);color:#fff}
+.order-item.right{border-color:#5bcc95;background:#dcf9ea}
+.order-item.wrong{border-color:#ec9478;background:#fce7e0}
+
+/* matching */
+.match-grid{display:grid;grid-template-columns:1fr 300px;gap:18px}
+@media(max-width:820px){.match-grid{grid-template-columns:1fr}}
+.m-item{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;
+  margin-bottom:10px;cursor:pointer;font-size:15px;transition:.18s;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.m-item:hover{border-color:var(--accent-2)}
+.m-item.sel{border-color:var(--accent);background:#d2efff;box-shadow:0 0 0 3px rgba(11,127,196,.18)}
+.m-item .assigned{font-size:12.5px;font-weight:900;color:var(--accent-dark);background:var(--soft);
+  border-radius:99px;padding:3px 10px;white-space:nowrap}
+.m-item.right{border-color:#5bcc95;background:#dcf9ea}
+.m-item.wrong{border-color:#ec9478;background:#fce7e0}
+.m-cat{background:#fff;border:1.5px solid #7cc1ec;border-radius:12px;padding:12px 16px;margin-bottom:10px;
+  cursor:pointer;font-weight:900;color:var(--accent-dark);font-size:15px;transition:.18s;text-align:center}
+.m-cat:hover{background:#d2efff}
+
+/* crossword */
+.crossword{display:grid;gap:3px;justify-content:start;--cw:36px;margin-bottom:8px}
+@media(max-width:640px){.crossword{--cw:27px}}
+.cw-cell{width:var(--cw);height:var(--cw);position:relative}
+.cw-cell.open{background:#fff;border:1.5px solid #7cc1ec;border-radius:5px}
+.cw-cell.block{background:transparent}
+.cw-cell input{width:100%;height:100%;border:none;background:transparent;text-align:center;
+  font-size:16px;font-weight:900;color:#062c44;text-transform:uppercase;outline:none;border-radius:4px;
+  padding:0;font-family:inherit}
+.cw-cell input:focus{background:#d2efff}
+.cw-cell .cw-num{position:absolute;top:-1px;left:2px;font-size:9px;color:var(--accent);font-weight:900;pointer-events:none}
+.cw-cell input.ok{background:#d2f7e4;color:#0d6b43}
+.cw-cell input.bad{background:#fbdcd2;color:#a33517}
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
+@media(max-width:700px){.clues{grid-template-columns:1fr}}
+.clues h4{margin:0 0 8px;color:var(--accent-dark);font-size:15px;text-transform:uppercase;letter-spacing:.06em;font-weight:900}
+.clues li{font-size:14.5px;margin-bottom:7px;color:#1f5273}
+
+/* test */
+.q{margin-bottom:16px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+.q:last-child{border:none}
+.q p{margin:0 0 10px;font-weight:900}
+label.opt-radio{display:flex;gap:10px;align-items:flex-start;padding:8px 13px;border:1.5px solid #a3d3f0;
+  border-radius:10px;margin-bottom:7px;cursor:pointer;font-size:15px;transition:.18s;background:#fff}
+label.opt-radio:hover{background:#e8f6ff}
+label.opt-radio.right{background:#d2f7e4;border-color:#5bcc95}
+label.opt-radio.wrong{background:#fbdcd2;border-color:#ec9478}
+input[type=radio]{accent-color:#0b7fc4;margin-top:4px}
+.res{border-radius:12px;padding:14px 18px;font-weight:900;margin-top:14px}
+.res-ok{background:#d2f7e4;color:#0d6b43;border:1px solid #5bcc95}
+.res-bad{background:#fbdcd2;color:#a33517;border:1px solid #ec9478}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,#2e9bd8,#0b7fc4);color:#fff;padding:12px 24px;border-radius:12px;
+  font-size:15px;font-weight:900;text-decoration:none;box-shadow:0 6px 18px rgba(11,127,196,.38);
+  transition:.2s;font-family:inherit}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(11,127,196,.46)}
+.btn.ghost{background:#fff;color:var(--accent-dark);border:1.5px solid #7cc1ec;box-shadow:none}
+.btn.ghost:hover{background:#e8f6ff;box-shadow:none}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;align-items:center}
+
+/* certificate */
+#certLock{text-align:center;padding:40px 20px;color:#1f5273;font-weight:700}
+#certLock .lock-ico{font-size:44px;margin-bottom:10px}
+#certLock b{color:#a33517}
+#certArea{display:none}
+.cert-controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.cert-controls label{font-size:14.5px;color:#1f5273;font-weight:900}
+.cert-controls input[type=text]{border:1.5px solid #7cc1ec;border-radius:10px;padding:10px 14px;
+  font-size:15px;font-family:inherit;color:var(--text);outline:none;min-width:260px;background:#fff}
+.cert-controls input[type=text]:focus{border-color:var(--accent)}
+#cert-preview{width:100%;aspect-ratio:1.414/1;background:#ffffff;border:3px solid #7cc1ec;border-radius:16px;
+  padding:4.2% 5%;display:flex;flex-direction:column;justify-content:space-between;position:relative;
+  overflow:hidden;box-shadow:var(--shadow);text-align:center}
+#cert-preview::before{content:"";position:absolute;inset:12px;border:1px solid #a3d3f0;border-radius:10px;pointer-events:none}
+.cert-top{font-size:clamp(9px,1.15vw,15px);letter-spacing:.34em;color:var(--accent);font-weight:900;text-transform:uppercase}
+.cert-title{font-size:clamp(20px,3.6vw,46px);font-weight:900;color:#062c44;letter-spacing:.06em;margin:2% 0 0}
+.cert-line{width:46%;height:1px;background:#7cc1ec;margin:2.4% auto}
+.cert-sub{font-size:clamp(9px,1.1vw,14px);color:#1f5273}
+.cert-name{font-size:clamp(14px,2.3vw,30px);font-weight:900;color:var(--accent-dark);margin:1.5% 0}
+.cert-topic{font-size:clamp(9px,1.25vw,16px);color:#062c44;max-width:86%;margin:0 auto;line-height:1.45;font-weight:800}
+.cert-bottom{display:flex;justify-content:space-between;align-items:flex-end;
+  font-size:clamp(8px,1vw,12.5px);color:#1f5273;gap:10px;text-align:left}
+.cert-bottom .sig{border-top:1px solid #7cc1ec;padding-top:5px;min-width:34%}
+.cert-seal{width:clamp(44px,7vw,88px);height:clamp(44px,7vw,88px);border-radius:50%;
+  border:2px dashed #7cc1ec;display:grid;place-items:center;color:var(--accent);
+  font-weight:900;font-size:clamp(7px,.9vw,11px);text-align:center;line-height:1.15;padding:4px;flex:none}
+
+/* references */
+.refs-list{padding-left:24px;margin:0}
+.refs-list li{margin-bottom:14px;font-size:15px;overflow-wrap:anywhere;line-height:1.55}
+.refs-list a{color:var(--accent);font-weight:700;text-decoration:none;border-bottom:1px dashed #7cc1ec;word-break:break-word}
+.refs-list a:hover{color:var(--accent-dark)}
+
+footer{padding:36px 0 60px;color:#1f5273;font-size:14px;text-align:center;border-top:1px solid var(--line);margin-top:30px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand" id="brandHome"><span class="dot"></span> ЭОР · Аттестация персонала</div>
+    <nav class="nav" id="mainNav">
+      <a href="#theory" data-target="theory">Теория</a>
+      <a href="#prod" data-target="prod">Производство</a>
+      <a href="#econ" data-target="econ">Экономика</a>
+      <a href="#psy" data-target="psy">Психология</a>
+      <a href="#law" data-target="law">Право</a>
+      <a href="#final" data-target="final">Итоговый контроль</a>
+      <a href="#cert" data-target="cert">Сертификат</a>
+      <a href="#conclusion" data-target="conclusion">Заключение</a>
+      <a href="#refs" data-target="refs">Литература</a>
+    </nav>
+    <div class="progress-mini">
+      <span id="progressText">0 / 7</span>
+      <div class="pbar"><div id="pbarFill"></div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= ОБЛОЖКА ================= -->
+<section id="cover" class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Электронный образовательный ресурс</p>
+    <h1>Производственные, экономические, психологические и правовые аспекты аттестации персонала</h1>
+    <p class="lead">Учебный модуль объединяет теоретический материал и практические интерактивные задания.
+      Изучите сущность аттестации персонала, рассмотрите её с четырёх сторон — производственной,
+      экономической, психологической и правовой — и проверьте себя в итоговом контроле.
+      После успешного прохождения итогового теста вы сможете получить именной сертификат.</p>
+    <div class="author-card">
+      <div><span class="label">Автор</span><strong>Николаева Дарья, М-31</strong></div>
+    </div>
+    <div class="row">
+      <a class="btn" href="#theory" data-target="theory">Начать обучение →</a>
+      <a class="btn ghost" href="#final" data-target="final">Перейти к итоговому контролю</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 1. ТЕОРИЯ ================= -->
+<section class="block" id="theory">
+  <div class="wrap">
+    <div class="card">
+      <h2 class="sec-title"><span class="num-badge">1</span> Аттестация персонала: сущность и назначение</h2>
+      <p class="sec-sub">Базовые понятия, цели, виды, этапы и методы процедуры</p>
+
+      <p><b>Аттестация персонала</b> — это комплексная, формализованная процедура оценки соответствия
+        профессиональных, деловых и личностных качеств работника требованиям занимаемой должности
+        (рабочего места), проводимая по установленным правилам и оформляемая документально.</p>
+
+      <p>Аттестация выполняет несколько взаимосвязанных функций: <b>оценочную</b> (определение уровня
+        компетентности), <b>административную</b> (обоснование кадровых решений), <b>развивающую</b>
+        (выявление зон роста и планирование обучения), <b>мотивационную</b> (стимулирование
+        профессионального развития) и <b>контрольную</b> (проверка соблюдения стандартов и регламентов).</p>
+
+      <h3>Субъекты и объекты аттестации</h3>
+      <ul class="clean">
+        <li><b>Объект</b> — работник: его квалификация, результаты труда, деловые и личностные качества.</li>
+        <li><b>Субъекты</b> — аттестационная комиссия, непосредственный руководитель, кадровая служба,
+          представитель профсоюза (при наличии), внешние эксперты.</li>
+      </ul>
+
+      <h3>Отличие аттестации от оценки персонала</h3>
+      <p>Оценка персонала — более широкое понятие: она может быть неформальной, текущей и не иметь
+        юридических последствий. Аттестация — это формализованная, периодическая, документально
+        оформленная процедура с установленными правовыми последствиями.</p>
+
+      <h3>Принципы аттестации</h3>
+      <ul class="clean">
+        <li>законность и соблюдение трудовых прав работника;</li>
+        <li>объективность и опора на измеримые критерии;</li>
+        <li>гласность и предварительное ознакомление с порядком процедуры;</li>
+        <li>периодичность и плановость;</li>
+        <li>экономическая целесообразность;</li>
+        <li>участие работника (самооценка, объяснения, дополнительные сведения);</li>
+        <li>конфиденциальность результатов.</li>
+      </ul>
+
+      <div class="note">
+        <b>Важно:</b> аттестация персонала и специальная оценка условий труда (СОУТ) — это
+        <u>разные</u> процедуры. СОУТ оценивает условия труда на рабочих местах, а аттестация персонала —
+        самого работника и результаты его труда.
+      </div>
+
+      <h3>Цели аттестации</h3>
+      <ul class="clean">
+        <li>определить фактический уровень квалификации и компетентности работника;</li>
+        <li>выявить потребность в обучении и развитии персонала;</li>
+        <li>обосновать кадровые решения: повышение, перевод, формирование кадрового резерва;</li>
+        <li>обеспечить соответствие кадрового состава задачам организации;</li>
+        <li>стимулировать профессиональный рост и повышать мотивацию сотрудников;</li>
+        <li>получить информацию для совершенствования системы оплаты труда и премирования.</li>
+      </ul>
+
+      <h3>Виды аттестации</h3>
+      <p>
+        <span class="tag">Очередная (плановая)</span>
+        <span class="tag">Промежуточная</span>
+        <span class="tag">Внеочередная</span>
+        <span class="tag">Итоговая</span>
+      </p>
+      <ul class="clean">
+        <li><b>Очередная</b> — проводится регулярно, в установленные организацией сроки (как правило, раз в 3–5 лет).</li>
+        <li><b>Промежуточная</b> — оценивает промежуточные результаты, часто для молодых специалистов и в период испытательного срока.</li>
+        <li><b>Внеочередная</b> — при изменении условий труда, внедрении новых технологий, по инициативе работника или руководителя, а также для проверки устранения ранее выявленных недостатков.</li>
+        <li><b>Итоговая</b> — завершает определённый этап работы или обучения, например по окончании программы наставничества.</li>
+      </ul>
+
+      <h3>Основные этапы процедуры</h3>
+      <ol class="clean">
+        <li>Подготовка: определение целей, сроков, ответственных, бюджета.</li>
+        <li>Разработка и утверждение локальных нормативных актов (Положение об аттестации).</li>
+        <li>Формирование аттестационной комиссии, утверждение графика.</li>
+        <li>Уведомление работников, подготовка документов (отзыв, характеристика, аттестационный лист).</li>
+        <li>Проведение аттестации: заседания комиссии, тестирование, собеседование, кейсы.</li>
+        <li>Оценка и оформление результатов (протокол, аттестационный лист).</li>
+        <li>Кадровые решения и конструктивная обратная связь работнику.</li>
+      </ol>
+
+      <h3>Методы оценки</h3>
+      <p>
+        <span class="tag">Анализ документов</span>
+        <span class="tag">Собеседование</span>
+        <span class="tag">Тестирование</span>
+        <span class="tag">Анкетирование</span>
+        <span class="tag">Наблюдение</span>
+        <span class="tag">Оценка по KPI</span>
+        <span class="tag">Метод 360°</span>
+        <span class="tag">Деловые игры и кейсы</span>
+        <span class="tag">Экспертная оценка</span>
+      </p>
+      <p>Выбор методов зависит от целей аттестации, категории работников и ресурсов организации.
+        Наиболее объективными считаются комбинации документального анализа результатов труда,
+        тестирования и структурированного интервью.</p>
+
+      <div class="note">Дальше мы последовательно разберём четыре аспекта аттестации. В конце каждого
+        раздела вас ждёт небольшое интерактивное задание.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. ПРОИЗВОДСТВЕННЫЙ ================= -->
+<section class="block" id="prod">
+  <div class="wrap">
+    <div class="card">
+      <h2 class="sec-title"><span class="num-badge">2</span> Производственный аспект</h2>
+      <p class="sec-sub">Как аттестация связана с реальными результатами труда</p>
+
+      <p>Производственный аспект отвечает на вопрос: <b>насколько качественно и полно работник выполняет
+        свои производственные задачи</b>. Именно здесь аттестация «соприкасается» с технологией,
+        оборудованием и безопасностью труда.</p>
+
+      <h3>Что оценивается</h3>
+      <ul class="clean">
+        <li>объём и качество выполняемых работ, выполнение норм и плановых показателей;</li>
+        <li>производительность труда и эффективность использования рабочего времени;</li>
+        <li>соблюдение технологической дисциплины, регламентов и инструкций;</li>
+        <li>соблюдение требований охраны труда и промышленной безопасности;</li>
+        <li>уровень квалификации: знания, умения, навыки, владение оборудованием и инструментами;</li>
+        <li>освоение новой техники, технологий, цифровых инструментов;</li>
+        <li>трудовая дисциплина, инициативность, наставничество.</li>
+      </ul>
+
+      <h3>Нормативная и техническая основа</h3>
+      <p>Производственная аттестация опирается на профессиональные стандарты, ЕТКС и ЕКС, должностные
+        инструкции, технологические карты, локальные регламенты и инструкции по охране труда. Если
+        организация внедряет новое оборудование или технологии, аттестация позволяет своевременно
+        выявить разрыв между требуемой и фактической квалификацией.</p>
+
+      <h3>Показатели и критерии производственной оценки</h3>
+      <ul class="clean">
+        <li><b>количественные:</b> выполнение норм выработки, количество обработанных заявок, объём выпущенной продукции;</li>
+        <li><b>качественные:</b> доля брака, количество рекламаций, соблюдение стандартов качества;</li>
+        <li><b>показатели безопасности:</b> отсутствие нарушений охраны труда, участие в инструктажах, соблюдение регламентов;</li>
+        <li><b>показатели освоения нового:</b> скорость обучения, внедрение рационализаторских предложений.</li>
+      </ul>
+
+      <h3>Инструменты производственной оценки</h3>
+      <ul class="clean">
+        <li>анализ количественных и качественных показателей труда (KPI, нормы выработки, доля брака);</li>
+        <li>хронометраж и наблюдение на рабочем месте;</li>
+        <li>квалификационные испытания и проверка практических навыков;</li>
+        <li>проверка знаний требований охраны труда и промышленной безопасности;</li>
+        <li>анализ соблюдения технологической дисциплины и регламентов;</li>
+        <li>оценка освоения нового оборудования и цифровых инструментов.</li>
+      </ul>
+
+      <h3>Оценка безопасности и дисциплины</h3>
+      <p>Отдельное внимание уделяется соблюдению требований охраны труда: прохождению инструктажей,
+        наличию допусков, правильному использованию средств индивидуальной защиты, соблюдению
+        нарядов-допусков. Нарушения в этой сфере могут быть основанием для дополнительного обучения
+        или отстранения от работ до устранения недостатков.</p>
+
+      <h3>Связь с обучением и развитием</h3>
+      <p>Результаты производственной аттестации служат основой для планов обучения, наставничества и
+        повышения разрядов. Если у работника выявлен дефицит навыков, формируется индивидуальный план
+        развития с конкретными сроками и ответственными.</p>
+
+      <h3>Результаты производственной оценки</h3>
+      <ul class="clean">
+        <li>подтверждение соответствия должности и допуск к самостоятельной работе;</li>
+        <li>направление на обучение, повышение разряда или категории;</li>
+        <li>ротация, перевод на более сложный участок, включение в кадровый резерв;</li>
+        <li>выявление «узких мест» в организации труда и потребности в модернизации рабочих мест;</li>
+        <li>обоснование изменений в системе стимулирования за производственные результаты.</li>
+      </ul>
+
+      <h3>Риски формального подхода</h3>
+      <ul class="clean">
+        <li>оценка только по выработке без учёта качества;</li>
+        <li>отсутствие связи критериев с реальными рабочими задачами;</li>
+        <li>«подгонка» критериев под конкретного работника;</li>
+        <li>игнорирование требований безопасности и технологической дисциплины.</li>
+      </ul>
+
+      <div class="note"><b>Вывод:</b> производственный аспект делает аттестацию не формальностью,
+        а инструментом управления качеством и безопасностью производства.</div>
+
+      <!-- ИГРА -->
+      <div class="game">
+        <div class="game-head">🎯 Задание 1. Верно или неверно
+          <span class="badge" data-badge="prod">не выполнено</span>
+        </div>
+        <div id="prodGame"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. ЭКОНОМИЧЕСКИЙ ================= -->
+<section class="block" id="econ">
+  <div class="wrap">
+    <div class="card">
+      <h2 class="sec-title"><span class="num-badge">3</span> Экономический аспект</h2>
+      <p class="sec-sub">Затраты, эффекты и оценка эффективности процедуры</p>
+
+      <p>Аттестация — это не только кадровое, но и <b>экономическое решение</b>. Она требует ресурсов
+        и одновременно способна приносить измеримую выгоду организации.</p>
+
+      <h3>Аттестация как инвестиция в человеческий капитал</h3>
+      <p>Затраты на аттестацию можно рассматривать как инвестиции в качество рабочей силы. Они
+        окупаются за счёт более точной расстановки кадров, снижения потерь и повышения эффективности
+        обучения. Однако, как и любые инвестиции, они требуют расчёта и обоснования.</p>
+
+      <h3>Статьи затрат</h3>
+      <ul class="clean">
+        <li>рабочее время руководителей, членов комиссии, кадровой службы;</li>
+        <li>разработка или приобретение методик, тестов, программного обеспечения;</li>
+        <li>оплата внешних экспертов и консультантов;</li>
+        <li>обучение руководителей проведению оценочных процедур;</li>
+        <li>администрирование, тиражирование документов, автоматизация;</li>
+        <li>возможные потери рабочего времени из-за отвлечения сотрудников на процедуру.</li>
+      </ul>
+
+      <h3>Экономические эффекты</h3>
+      <ul class="clean">
+        <li>рост производительности труда за счёт точной расстановки кадров;</li>
+        <li>снижение потерь от брака, аварий, нарушений технологий;</li>
+        <li>обоснованное планирование фонда оплаты труда и численности персонала;</li>
+        <li>снижение затрат на подбор за счёт внутренних ротаций и кадрового резерва;</li>
+        <li>уменьшение потерь от текучести кадров;</li>
+        <li>повышение эффективности обучения: средства вкладываются именно в те компетенции, которых не хватает;</li>
+        <li>снижение рисков штрафов и аварий за счёт контроля соблюдения требований безопасности.</li>
+      </ul>
+
+      <h3>Методика расчёта экономического эффекта</h3>
+      <p>Эффект оценивается через сопоставимые показатели до и после процедуры. На практике
+        рассчитывают:</p>
+      <ul class="clean">
+        <li>экономию от снижения текучести кадров (стоимость подбора и адаптации × сокращение числа увольнений);</li>
+        <li>экономию на подборе за счёт закрытия вакансий внутренними кандидатами;</li>
+        <li>прирост выработки после обучения по итогам аттестации;</li>
+        <li>снижение потерь от брака и рекламаций.</li>
+      </ul>
+
+      <h3>Показатели эффективности</h3>
+      <ul class="clean">
+        <li><b>ROI</b> — отдача от вложений в процедуру;</li>
+        <li><b>стоимость оценки одного работника</b>;</li>
+        <li><b>срок окупаемости</b> затрат;</li>
+        <li><b>динамика производительности</b> до и после аттестации;</li>
+        <li><b>снижение текучести и потерь</b>.</li>
+      </ul>
+
+      <div class="note"><b>Формула оценки эффективности:</b><br>
+        ROI = (Экономический эффект − Затраты) ÷ Затраты × 100 %.<br>
+        Пример: затраты на аттестацию — 300 тыс. руб., экономический эффект — 900 тыс. руб.
+        ROI = (900 − 300) ÷ 300 × 100 % = 200 %.<br>
+        Если показатель отрицательный, процедуру нужно пересматривать, а не тиражировать в прежнем виде.</div>
+
+      <h3>Бюджетирование и планирование</h3>
+      <p>Аттестация включается в бюджет управления персоналом. Затраты планируются по статьям:
+        оплата труда участников, внешние услуги, программное обеспечение, обучение оценщиков.
+        Экономический аспект также связан с планированием численности: результаты аттестации помогают
+        понять, где персонала недостаточно, а где есть избыток компетенций.</p>
+
+      <h3>Типичные ошибки</h3>
+      <ul class="clean">
+        <li>аттестация «для галочки» — затраты без результата;</li>
+        <li>экономия на разработке критериев — ошибочные кадровые решения;</li>
+        <li>отсутствие связи результатов аттестации с системой оплаты и обучения;</li>
+        <li>игнорирование косвенных потерь рабочего времени.</li>
+      </ul>
+
+      <!-- ИГРА -->
+      <div class="game">
+        <div class="game-head">🎯 Задание 2. Выберите правильный ответ
+          <span class="badge" data-badge="econ">не выполнено</span>
+        </div>
+        <div id="econGame"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. ПСИХОЛОГИЧЕСКИЙ ================= -->
+<section class="block" id="psy">
+  <div class="wrap">
+    <div class="card">
+      <h2 class="sec-title"><span class="num-badge">4</span> Психологический аспект</h2>
+      <p class="sec-sub">Как аттестация влияет на людей и как сделать её конструктивной</p>
+
+      <p>Для работника аттестация — это <b>ситуация оценивания</b>, а значит, источник напряжения.
+        Психологически грамотно организованная процедура повышает мотивацию, а грубая — разрушает
+        лояльность и вызывает сопротивление.</p>
+
+      <h3>Аттестация как стрессовый фактор</h3>
+      <p>Даже при благоприятном исходе процедура вызывает тревогу: работник опасается негативных
+        последствий, несправедливости, публичной критики. Если критерии неясны, а процедура внезапна,
+        стресс усиливается, снижается работоспособность и возрастает риск конфликтов. Задача
+        руководителя — снизить неопределённость и сделать процедуру предсказуемой.</p>
+
+      <h3>Мотивационные механизмы</h3>
+      <p>Согласно теории ожиданий В. Врума, мотивация зависит от трёх факторов: ожидания, что усилия
+        приведут к результату; ожидания, что результат приведёт к вознаграждению; и ценности самого
+        вознаграждения. Аттестация должна связывать результаты с понятными и справедливыми
+        последствиями. Теория справедливости Дж. Адамса дополняет: работник сравнивает своё соотношение
+        «вклад — результат» с другими, поэтому непрозрачная процедура усиливает ощущение
+        несправедливости.</p>
+
+      <h3>Психологические барьеры и сопротивление</h3>
+      <ul class="clean">
+        <li>страх негативных последствий (увольнение, понижение, лишение премии);</li>
+        <li>недоверие к процедуре и оценщикам;</li>
+        <li>негативный прошлый опыт прохождения аттестации;</li>
+        <li>опасение публичной критики и сравнения с коллегами;</li>
+        <li>непонимание критериев и порядка процедуры.</li>
+      </ul>
+
+      <h3>Ключевые психологические факторы</h3>
+      <ul class="clean">
+        <li><b>Прозрачность критериев</b> — работник заранее знает, что и как будет оцениваться;</li>
+        <li><b>Справедливость</b> — воспринимаемая честность процедуры важнее самого результата;</li>
+        <li><b>Предсказуемость</b> — отсутствие внезапности снижает тревожность;</li>
+        <li><b>Обратная связь</b> — конкретная, доброжелательная, ориентированная на развитие;</li>
+        <li><b>Участие работника</b> — возможность самооценки и обсуждения результатов.</li>
+      </ul>
+
+      <p>Восприятие справедливости складывается из трёх компонентов: <b>дистрибутивной</b>
+        справедливости (насколько справедлив сам результат), <b>процедурной</b> (насколько честна
+        процедура) и <b>межличностной</b> (как с работником общаются во время оценивания). Даже
+        невысокая оценка воспринимается спокойнее, если человек понимает логику решения и чувствует
+        уважение.</p>
+
+      <h3>Роль руководителя и калибровка оценок</h3>
+      <p>Руководитель — ключевая фигура аттестации. Чтобы снизить субъективизм, организации проводят
+        обучение оценщиков, используют единые критерии и калибровочные встречи, на которых
+        согласовываются подходы к оценке и разбираются типичные ошибки.</p>
+
+      <h3>Типичные ошибки оценивания</h3>
+      <ul class="clean">
+        <li>эффект ореола — оценка «подтягивается» под общее впечатление о человеке;</li>
+        <li>эффект недавности — суждение по последнему эпизоду;</li>
+        <li>центральная тенденция — все получают «среднюю» оценку;</li>
+        <li>ошибка снисходительности или строгости у конкретного руководителя;</li>
+        <li>предвзятость, личные симпатии и антипатии;</li>
+        <li>эффект сходства — оценка выше тем, кто похож на оценщика;</li>
+        <li>стереотипизация — оценка на основе общих представлений о группе.</li>
+      </ul>
+
+      <h3>Обратная связь по итогам аттестации</h3>
+      <p>Эффективная обратная связь строится по модели <b>SBI</b>: <b>S</b> — ситуация (когда и где
+        произошло), <b>B</b> — поведение (что конкретно сделано), <b>I</b> — влияние (к каким
+        последствиям это привело). Например: «На прошлой неделе при сдаче отчёта (S) в документе
+        отсутствовали два раздела (B), из-за чего коллегам пришлось переделывать расчёты (I)».
+        Такой формат снижает защитную реакцию и делает разговор конструктивным.</p>
+
+      <ul class="clean">
+        <li><b>конкретность:</b> обсуждаются факты и наблюдаемое поведение, а не личность;</li>
+        <li><b>своевременность:</b> обратная связь даётся вскоре после процедуры;</li>
+        <li><b>баланс:</b> отмечаются и сильные стороны, и зоны развития;</li>
+        <li><b>диалог:</b> работник может задать вопросы и высказать свою точку зрения;</li>
+        <li><b>ориентация на развитие:</b> формулируются конкретные шаги и сроки.</li>
+      </ul>
+
+      <div class="note"><b>Рекомендации:</b> сообщите критерии заранее, проведите обучение руководителей
+        проведению оценочной беседы, обеспечьте конфиденциальность результатов, делайте акцент на
+        развитии, а не на наказании. Конструктивная аттестация повышает вовлечённость и снижает
+        сопротивление изменениям.</div>
+
+      <!-- ИГРА -->
+      <div class="game">
+        <div class="game-head">🎯 Задание 3. Выберите все верные утверждения
+          <span class="badge" data-badge="psy">не выполнено</span>
+        </div>
+        <div id="psyChips" style="display:flex;flex-wrap:wrap;gap:10px"></div>
+        <div class="row">
+          <button class="btn ghost" id="psyCheck">Проверить</button>
+          <button class="btn ghost" id="psyReset">Сбросить</button>
+        </div>
+        <div class="fb" id="psyFb"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. ПРАВОВОЙ ================= -->
+<section class="block" id="law">
+  <div class="wrap">
+    <div class="card">
+      <h2 class="sec-title"><span class="num-badge">5</span> Правовой аспект</h2>
+      <p class="sec-sub">Требования законодательства, локальное регулирование и гарантии работника</p>
+
+      <p>Аттестация — процедура, порождающая <b>юридические последствия</b> (вплоть до расторжения
+        трудового договора). Поэтому любое нарушение порядка её проведения даёт работнику право
+        оспорить результаты и восстановиться на работе. Правовой аспект отвечает на три вопроса:
+        <b>на каком основании</b> проводится аттестация, <b>как она должна быть оформлена</b> и
+        <b>какие гарантии</b> есть у работника.</p>
+
+      <h3>Правовая основа</h3>
+      <ul class="clean">
+        <li><b>Трудовой кодекс РФ</b>: п. 3 ч. 1 ст. 81 — увольнение в связи с несоответствием
+          работника занимаемой должности или выполняемой работе вследствие недостаточной квалификации,
+          <u>подтверждённой результатами аттестации</u>;</li>
+        <li><b>ст. 8, ст. 22 ТК РФ</b> — работодатель принимает локальные нормативные акты,
+          в том числе Положение об аттестации, с учётом мнения представительного органа работников;</li>
+        <li><b>ст. 81 ч. 6 ТК РФ</b> — нельзя уволить работника в период временной нетрудоспособности
+          и в период пребывания в отпуске;</li>
+        <li><b>ст. 261 ТК РФ</b> — дополнительные гарантии беременным женщинам и женщинам с детьми
+          до трёх лет, одиноким матерям и другим категориям;</li>
+        <li><b>ст. 82 ТК РФ</b> — учёт мотивированного мнения выборного органа первичной профсоюзной
+          организации при принятии локальных нормативных актов;</li>
+        <li><b>Федеральный закон № 152-ФЗ «О персональных данных»</b> — результаты аттестации
+          относятся к персональным данным и защищаются;</li>
+        <li><b>локальные нормативные акты организации</b> — Положение об аттестации, приказы,
+          графики, регламенты работы комиссии.</li>
+      </ul>
+
+      <h3>Разграничение с СОУТ и другими процедурами</h3>
+      <p>Правовой аспект требует чётко различать аттестацию персонала и смежные процедуры:</p>
+      <ul class="clean">
+        <li><b>Специальная оценка условий труда (СОУТ)</b> — оценивает условия труда на рабочих местах
+          (Федеральный закон № 426-ФЗ), а не самого работника;</li>
+        <li><b>Аттестация персонала</b> — оценивает соответствие работника требованиям должности;</li>
+        <li><b>Проверка знаний по охране труда</b> — отдельная процедура, регулируемая
+          Постановлением Правительства РФ № 2464;</li>
+        <li><b>Испытательный срок</b> — оценка в первые месяцы работы, регулируется ст. 70–71 ТК РФ.</li>
+      </ul>
+
+      <h3>Локальное регулирование: Положение об аттестации</h3>
+      <p>Положение об аттестации — ключевой документ, который определяет:</p>
+      <ul class="clean">
+        <li>цели, задачи и периодичность аттестации;</li>
+        <li>категории работников, подлежащих и не подлежащих аттестации;</li>
+        <li>состав и порядок формирования аттестационной комиссии;</li>
+        <li>критерии и методы оценки;</li>
+        <li>порядок подготовки, проведения и оформления результатов;</li>
+        <li>порядок обжалования решений комиссии.</li>
+      </ul>
+      <p>Работники знакомятся с Положением <b>под подпись</b>. Если порядок, закреплённый в локальном
+        акте, нарушен, результаты аттестации могут быть признаны недействительными. При принятии
+        Положения работодатель учитывает мнение представительного органа работников в порядке
+        ст. 372 ТК РФ.</p>
+
+      <h3>Условия законности процедуры</h3>
+      <ul class="clean">
+        <li>наличие утверждённого Положения об аттестации и ознакомление с ним работников под подпись;</li>
+        <li>соблюдение сроков, периодичности и порядка, установленных локальным актом;</li>
+        <li>корректный состав аттестационной комиссии, участие представителя профсоюза (если предусмотрено);</li>
+        <li>надлежащее оформление: протокол комиссии, аттестационный лист, ознакомление работника
+          с результатами под подпись;</li>
+        <li>соблюдение гарантий отдельным категориям работников;</li>
+        <li>отсутствие дискриминации и равный подход к оцениваемым;</li>
+        <li>обоснованность критериев оценки и их связь с должностными обязанностями.</li>
+      </ul>
+
+      <h3>Документальное оформление</h3>
+      <ul class="clean">
+        <li><b>приказ о проведении аттестации</b> — утверждает сроки, состав комиссии, график;</li>
+        <li><b>график аттестации</b> — доводится до работников заранее (как правило, не позднее
+          чем за месяц);</li>
+        <li><b>отзыв (характеристика)</b> непосредственного руководителя;</li>
+        <li><b>аттестационный лист</b> — содержит решение комиссии и подписи;</li>
+        <li><b>протокол заседания комиссии</b> — фиксирует ход и результаты;</li>
+        <li><b>приказ о кадровом решении</b> — перевод, обучение, расторжение договора.</li>
+      </ul>
+      <p>Работник должен быть ознакомлен с отзывом и аттестационным листом <b>под подпись</b>.
+        Отказ от подписи оформляется актом.</p>
+
+      <h3>Гарантии работникам</h3>
+      <ul class="clean">
+        <li>право знать критерии оценки и порядок процедуры заранее;</li>
+        <li>право представить дополнительные сведения о своих результатах и достижениях;</li>
+        <li>право на ознакомление с результатами и документами под подпись;</li>
+        <li>право присутствовать на заседании комиссии и давать объяснения;</li>
+        <li>право обжаловать решение в комиссии по трудовым спорам, в суде или обратиться в Роструд;</li>
+        <li>защита персональных данных и конфиденциальность результатов;</li>
+        <li>невозможность увольнения по п. 3 ч. 1 ст. 81 ТК РФ в период нетрудоспособности
+          или отпуска (ч. 6 ст. 81 ТК РФ);</li>
+        <li>особые гарантии беременным женщинам и женщинам с детьми до трёх лет (ст. 261 ТК РФ).</li>
+      </ul>
+
+      <h3>Сроки и обжалование</h3>
+      <p>Работник вправе обжаловать результаты аттестации в комиссии по трудовым спорам, в суде
+        или обратиться в Роструд. По ст. 392 ТК РФ срок обращения в суд составляет <b>один месяц</b>
+        по спорам об увольнении и <b>три месяца</b> по остальным трудовым спорам. При пропуске срока
+        по уважительной причине он может быть восстановлен судом.</p>
+
+      <h3>Ответственность работодателя</h3>
+      <ul class="clean">
+        <li><b>административная</b> — по ст. 5.27 КоАП РФ за нарушение трудового законодательства;</li>
+        <li><b>материальная</b> — возмещение работнику ущерба и компенсации (ст. 234–237 ТК РФ);</li>
+        <li><b>дисциплинарная</b> — для должностных лиц, допустивших нарушение;</li>
+        <li><b>уголовная</b> — в отдельных случаях (например, необоснованное увольнение
+          по ст. 145 УК РФ).</li>
+      </ul>
+
+      <h3>Типичные нарушения, ведущие к отмене результатов</h3>
+      <ul class="clean">
+        <li>отсутствие утверждённого Положения об аттестации или ознакомления с ним работника;</li>
+        <li>проведение аттестации без предварительного уведомления в установленные сроки;</li>
+        <li>некорректный состав комиссии или отсутствие необходимых членов;</li>
+        <li>оценка по критериям, не связанным с должностью;</li>
+        <li>неознакомление работника с отзывом и аттестационным листом;</li>
+        <li>увольнение по результатам аттестации в период нетрудоспособности или отпуска;</li>
+        <li>отсутствие мотивированного решения комиссии.</li>
+      </ul>
+
+      <div class="note"><b>Если результат неудовлетворительный:</b> работодатель вправе предложить
+        перевод на другую должность с согласия работника, а при отказе — расторгнуть договор по
+        п. 3 ч. 1 ст. 81 ТК РФ, строго соблюдая процедуру. Работник может обжаловать решение
+        в комиссии по трудовым спорам, в суде или обратиться в Роструд.</div>
+
+      <!-- ИГРА -->
+      <div class="game">
+        <div class="game-head">🎯 Задание 4. Восстановите правильный порядок этапов
+          <span class="badge" data-badge="law">не выполнено</span>
+        </div>
+        <div class="order-list" id="lawList"></div>
+        <div class="row">
+          <button class="btn ghost" id="lawCheck">Проверить</button>
+          <button class="btn ghost" id="lawReset">Сбросить</button>
+        </div>
+        <div class="fb" id="lawFb"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. ИТОГОВЫЙ КОНТРОЛЬ ================= -->
+<section class="block" id="final">
+  <div class="wrap">
+    <div class="card">
+      <h2 class="sec-title"><span class="num-badge">6</span> Итоговый контроль</h2>
+      <p class="sec-sub">Тест, сканворд и сопоставление по всему материалу курса</p>
+
+      <!-- ТЕСТ -->
+      <div class="game">
+        <div class="game-head">📝 Тест по всему материалу (10 вопросов, проходной балл — 8)
+          <span class="badge" data-badge="test">не выполнено</span>
+        </div>
+        <div id="testForm"></div>
+        <div class="row">
+          <button class="btn" id="testCheck">Проверить результаты</button>
+          <button class="btn ghost" id="testReset">Пройти заново</button>
+        </div>
+        <div id="testResult"></div>
+      </div>
+
+      <!-- СКАНВОРД -->
+      <div class="game">
+        <div class="game-head">🧩 Сканворд «Аттестация в деталях»
+          <span class="badge" data-badge="crossword">не выполнено</span>
+        </div>
+        <div class="crossword" id="cwGrid"></div>
+        <div class="clues">
+          <div>
+            <h4>По горизонтали</h4>
+            <ol class="clean">
+              <li>Комплексная процедура оценки соответствия работника требованиям рабочего места (10)</li>
+              <li>Способ проведения оценки — например, собеседование или тестирование (5)</li>
+              <li>Сопоставление качеств работника с эталоном (6)</li>
+            </ol>
+          </div>
+          <div>
+            <h4>По вертикали</h4>
+            <ol class="clean">
+              <li>Изучение и разбор результатов деятельности работника (6)</li>
+              <li>Набор заданий для проверки знаний (4)</li>
+              <li>Совокупность взаимосвязанных элементов аттестации (7)</li>
+              <li>Конечный результат аттестации (4)</li>
+            </ol>
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn" id="cwCheck">Проверить</button>
+          <button class="btn ghost" id="cwShow">Показать ответы</button>
+          <button class="btn ghost" id="cwClear">Очистить</button>
+        </div>
+        <div class="fb" id="cwFb"></div>
+      </div>
+
+      <!-- СОПОСТАВЛЕНИЕ -->
+      <div class="game">
+        <div class="game-head">🔗 Сопоставьте утверждение с аспектом аттестации
+          <span class="badge" data-badge="match">не выполнено</span>
+        </div>
+        <p class="fb" style="margin-top:0">Выберите утверждение слева, затем нажмите на подходящий аспект справа.</p>
+        <div class="match-grid">
+          <div id="matchItems"></div>
+          <div id="matchCats"></div>
+        </div>
+        <div class="row">
+          <button class="btn" id="matchCheck">Проверить</button>
+          <button class="btn ghost" id="matchReset">Сбросить</button>
+        </div>
+        <div class="fb" id="matchFb"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. СЕРТИФИКАТ ================= -->
+<section class="block" id="cert">
+  <div class="wrap">
+    <div class="card">
+      <h2 class="sec-title"><span class="num-badge">7</span> Сертификат</h2>
+      <p class="sec-sub">Доступен только после успешного прохождения итогового теста</p>
+
+      <div id="certLock">
+        <div class="lock-ico">🔒</div>
+        <p><b>Сертификат пока заблокирован.</b><br>
+          Он станет доступен после успешного прохождения итогового теста
+          (не менее 8 правильных ответов из 10).<br>
+          Остальные задания курса помогут глубже освоить материал, но не являются обязательными
+          для получения сертификата.</p>
+      </div>
+
+      <div id="certArea">
+        <div class="cert-controls">
+          <label for="certName">Имя для сертификата:</label>
+          <input type="text" id="certName" value="Николаева Дарья, М-31">
+          <button class="btn" id="certPng">⬇ Скачать PNG</button>
+        </div>
+
+        <div id="cert-preview">
+          <div>
+            <div class="cert-top">Электронный образовательный ресурс</div>
+            <div class="cert-title">СЕРТИФИКАТ</div>
+            <div class="cert-line"></div>
+            <div class="cert-sub">настоящим подтверждается, что</div>
+            <div class="cert-name" id="certNameView">Николаева Дарья, М-31</div>
+            <div class="cert-sub">успешно прошёл(ла) электронный образовательный ресурс по теме</div>
+            <div class="cert-topic">«Производственные, экономические, психологические и правовые
+              аспекты аттестации персонала»</div>
+            <div class="cert-sub" style="margin-top:2%">и успешно выполнил(а) итоговый тест по материалу курса</div>
+          </div>
+          <div class="cert-bottom">
+            <div class="sig">Автор ЭОР: Николаева Дарья, М-31</div>
+            <div class="cert-seal">ЭОР<br>ПОДТВЕРЖДЕНО</div>
+            <div class="sig" id="certDate">Дата выдачи</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8. ЛИТЕРАТУРА ================= -->
+<section class="block" id="refs">
+  <div class="wrap">
+    <div class="card">
+      <h2 class="sec-title"><span class="num-badge">8</span> Список литературы</h2>
+      <p class="sec-sub">Источники, использованные при подготовке электронного образовательного ресурса (ГОСТ Р 7.0.100–2018)</p>
+
+      <ol class="refs-list">
+        <li>Трудовой кодекс Российской Федерации от 30.12.2001 № 197-ФЗ (ред. от 25.05.2026) // КонсультантПлюс. — URL: <a href="https://www.consultant.ru/document/cons_doc_LAW_34683/" target="_blank" rel="noopener noreferrer">https://www.consultant.ru/document/cons_doc_LAW_34683/</a> (дата обращения: 29.11.2026).</li>
+        <li>Исаева О. М., Припорова Е. А. Управление персоналом : учебник и практикум для вузов. — Москва : Юрайт, 2024. — URL: <a href="https://urait.ru/bcode/513169" target="_blank" rel="noopener noreferrer">https://urait.ru/bcode/513169</a> (дата обращения: 29.11.2026).</li>
+        <li>Теоретико-методологические аспекты проблемы оценки персонала // Электронный научный архив УрФУ. — URL: <a href="https://elar.urfu.ru/bitstream/10995/4133/3/pv-18-01.pdf" target="_blank" rel="noopener noreferrer">https://elar.urfu.ru/bitstream/10995/4133/3/pv-18-01.pdf</a> (дата обращения: 29.11.2026).</li>
+        <li>Повышение эффективности аттестации персонала организации // КиберЛенинка. — URL: <a href="https://cyberleninka.ru/article/n/povyshenie-effektivnosti-attestatsii-personala-organizatsii" target="_blank" rel="noopener noreferrer">https://cyberleninka.ru/article/n/povyshenie-effektivnosti-attestatsii-personala-organizatsii</a> (дата обращения: 29.11.2026).</li>
+        <li>Субботина Е. В., Стамболцян С. С. Аттестация персонала как инструмент повышения эффективности деятельности организации // Вектор экономики. — 2020. — № 1. — URL: <a href="https://vectoreconomy.ru/images/publications/2020/1/laboureconomics/Subbotina_Stamboltsyan.pdf" target="_blank" rel="noopener noreferrer">https://vectoreconomy.ru/images/publications/2020/1/laboureconomics/Subbotina_Stamboltsyan.pdf</a> (дата обращения: 29.11.2026).</li>
+        <li>Зайнетдинова И. Ф. Оценка деятельности работников организации : учебно-методическое пособие. — Екатеринбург : Изд-во Урал. ун-та, 2016. — 120 с. — URL: <a href="https://elar.urfu.ru/handle/10995/40629" target="_blank" rel="noopener noreferrer">https://elar.urfu.ru/handle/10995/40629</a> (дата обращения: 29.11.2026).</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 9. ЗАКЛЮЧЕНИЕ ================= -->
+<section class="block" id="conclusion">
+  <div class="wrap">
+    <div class="card">
+      <h2 class="sec-title"><span class="num-badge">9</span> Заключение</h2>
+      <p class="sec-sub">Итоги курса и практические выводы</p>
+
+      <p>Аттестация персонала — это не разовая формальность, а <b>системный инструмент управления
+        человеческим капиталом</b>, который связывает стратегию организации, результаты труда и
+        развитие сотрудников. В рамках курса мы рассмотрели четыре взаимодополняющих аспекта,
+        каждый из которых важен для эффективной процедуры.</p>
+
+      <h3>Ключевые выводы по аспектам</h3>
+      <ul class="clean">
+        <li><b>Производственный аспект</b> обеспечивает связь аттестации с реальными результатами
+          труда: качеством, производительностью, соблюдением технологий и требований безопасности.
+          Без него аттестация превращается в оценку «на бумаге».</li>
+        <li><b>Экономический аспект</b> превращает процедуру в инвестицию: затраты должны
+          сопоставляться с эффектом (рост производительности, снижение потерь, текучести,
+          обоснованное планирование ФОТ). Показатель ROI помогает принимать решения о
+          целесообразности процедуры.</li>
+        <li><b>Психологический аспект</b> определяет, насколько аттестация воспринимается как
+          справедливая. Прозрачность критериев, предсказуемость, конструктивная обратная связь и
+          участие работника снижают сопротивление и повышают мотивацию.</li>
+        <li><b>Правовой аспект</b> задаёт рамки законности: локальное Положение об аттестации,
+          соблюдение процедуры, документальное оформление и гарантии работника. Нарушения ведут
+          к отмене результатов и ответственности работодателя.</li>
+      </ul>
+
+      <h3>Практические рекомендации</h3>
+      <ol class="clean">
+        <li>Разработайте и утвердите Положение об аттестации с учётом мнения представительного
+          органа работников и ознакомьте с ним всех сотрудников под подпись.</li>
+        <li>Свяжите критерии оценки с должностными обязанностями и производственными показателями.</li>
+        <li>Сочетайте количественные и качественные методы: KPI, тестирование, собеседование,
+          кейсы, оценку руководителя.</li>
+        <li>Обучайте руководителей проведению оценочных бесед и калибровке оценок, чтобы снизить
+          субъективизм.</li>
+        <li>Обеспечьте прозрачность процедуры: заранее сообщайте сроки, критерии и порядок
+          обжалования.</li>
+        <li>По итогам аттестации формируйте индивидуальные планы развития и планируйте обучение.</li>
+        <li>Соблюдайте документальное оформление: приказ, график, отзыв, аттестационный лист,
+          протокол, ознакомление под подпись.</li>
+        <li>Оценивайте экономический эффект процедуры и корректируйте её по результатам.</li>
+      </ol>
+
+      <div class="note"><b>Главный вывод:</b> эффективная аттестация — это баланс интересов
+        организации и работника. Она помогает принимать обоснованные кадровые решения, развивать
+        персонал и одновременно соблюдать трудовые права и гарантии. Только системный подход,
+        объединяющий производственные, экономические, психологические и правовые аспекты, делает
+        аттестацию действенным инструментом, а не формальной процедурой.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Электронный образовательный ресурс · «Производственные, экономические, психологические и правовые
+    аспекты аттестации персонала» · Автор: Николаева Дарья, М-31
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   НАВИГАЦИЯ: плавная прокрутка с учётом sticky-панели
+   ========================================================= */
+(function initNav(){
+  const topbar = document.querySelector('.topbar');
+  const links = document.querySelectorAll('a[data-target]');
+
+  function scrollToId(id){
+    const el = document.getElementById(id);
+    if(!el) return;
+    const offset = (topbar ? topbar.offsetHeight : 64) + 12;
+    const y = el.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    if(history.replaceState) history.replaceState(null, '', '#' + id);
+    else location.hash = id;
+  }
+
+  links.forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('data-target');
+      if(!id) return;
+      e.preventDefault();
+      scrollToId(id);
+    });
+  });
+
+  const brand = document.getElementById('brandHome');
+  if(brand){
+    brand.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+  }
+
+  const sections = [...document.querySelectorAll('section[id]')];
+  const navLinks = [...document.querySelectorAll('.nav a')];
+  function updateActive(){
+    const scrollPos = window.pageYOffset + (topbar ? topbar.offsetHeight : 64) + 40;
+    let current = null;
+    sections.forEach(s => {
+      if(s.offsetTop <= scrollPos) current = s.id;
+    });
+    navLinks.forEach(l => {
+      l.classList.toggle('active', l.getAttribute('data-target') === current);
+    });
+  }
+  window.addEventListener('scroll', updateActive, { passive:true });
+  window.addEventListener('load', updateActive);
+})();
+
+/* =========================================================
+   ОБЩЕЕ: прогресс
+   ========================================================= */
+const progress = { prod:false, econ:false, psy:false, law:false, test:false, crossword:false, match:false };
+
+function setProgress(key, val){
+  if(progress[key] === val && val) return;
+  progress[key] = val;
+  const keys = Object.keys(progress);
+  const done = keys.filter(k => progress[k]).length;
+  document.getElementById('progressText').textContent = done + ' / ' + keys.length;
+  document.getElementById('pbarFill').style.width = (done / keys.length * 100) + '%';
+
+  const badge = document.querySelector('[data-badge="' + key + '"]');
+  if(badge && val){ badge.textContent = 'выполнено ✓'; badge.classList.add('done'); }
+
+  if(key === 'test' && val) unlockCertificate();
+}
+
+function unlockCertificate(){
+  document.getElementById('certLock').style.display = 'none';
+  document.getElementById('certArea').style.display = 'block';
+  const d = new Date();
+  document.getElementById('certDate').textContent =
+    'Дата выдачи: ' + d.toLocaleDateString('ru-RU', {day:'2-digit', month:'long', year:'numeric'});
+}
+
+/* =========================================================
+   ЗАДАНИЕ 1. ПРОИЗВОДСТВЕННЫЙ АСПЕКТ
+   ========================================================= */
+const prodData = [
+  { t:'Аттестация персонала и специальная оценка условий труда (СОУТ) — это одна и та же процедура.',
+    a:false, e:'Нет. СОУТ оценивает условия труда на рабочих местах, а аттестация персонала — соответствие самого работника требованиям должности.' },
+  { t:'Производственный аспект аттестации включает оценку качества и объёма работ, соблюдение технологий и требований охраны труда.',
+    a:true, e:'Верно. Именно эти показатели отражают реальный вклад работника в производственный процесс.' },
+  { t:'Если работник выполняет норму выработки, его квалификация автоматически признаётся соответствующей — другие показатели не нужны.',
+    a:false, e:'Неверно. Учитываются также качество, соблюдение технологий, безопасность, дисциплина и владение оборудованием.' },
+  { t:'Результаты аттестации могут служить основанием для планирования обучения и ротации кадров.',
+    a:true, e:'Верно. Это одно из главных производственных применений результатов аттестации.' }
+];
+
+(function buildProd(){
+  const box = document.getElementById('prodGame');
+  prodData.forEach((item, i) => {
+    const el = document.createElement('div');
+    el.className = 'tf-item';
+    el.innerHTML = '<p><b>' + (i+1) + '.</b> ' + item.t + '</p>' +
+      '<div class="tf-btns">' +
+        '<button class="chip" data-v="true">Верно</button>' +
+        '<button class="chip" data-v="false">Неверно</button>' +
+      '</div><div class="fb"></div>';
+    const fb = el.querySelector('.fb');
+
+    el.querySelectorAll('.chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if(el.dataset.done === '1') return;
+        const chosen = btn.dataset.v === 'true';
+        const correct = (chosen === item.a);
+        fb.textContent = (correct ? '✓ Верно! ' : '✗ Не совсем. ') + item.e;
+        fb.className = 'fb ' + (correct ? 'ok' : 'bad');
+        el.querySelectorAll('.chip').forEach(b => b.classList.remove('active-ok','active-bad'));
+        btn.classList.add(correct ? 'active-ok' : 'active-bad');
+        if(correct){
+          el.dataset.done = '1';
+          el.querySelectorAll('.chip').forEach(b => b.disabled = true);
+          const solved = [...box.children].filter(c => c.dataset.done === '1').length;
+          if(solved === prodData.length) setProgress('prod', true);
+        }
+      });
+    });
+    box.appendChild(el);
+  });
+})();
+
+/* =========================================================
+   ЗАДАНИЕ 2. ЭКОНОМИЧЕСКИЙ АСПЕКТ
+   ========================================================= */
+const econData = [
+  { q:'Что относится к экономическим эффектам аттестации персонала?',
+    opts:[
+      'Снижение потерь от брака и обоснованное планирование фонда оплаты труда',
+      'Повышение уровня конфликтности в коллективе',
+      'Рост текучести кадров',
+      'Сокращение числа обученных сотрудников'
+    ],
+    correct:0,
+    ex:'Экономический эффект — это рост производительности, снижение потерь и более точное планирование затрат на персонал.' },
+  { q:'Какая статья затрат на аттестацию является типичной?',
+    opts:[
+      'Затраты на рекламу продукции',
+      'Рабочее время руководителей и членов аттестационной комиссии',
+      'Амортизация транспортных средств',
+      'Закупка сырья для производства'
+    ],
+    correct:1,
+    ex:'Основные затраты — время сотрудников, разработка методик, оплата экспертов и администрирование.' },
+  { q:'Как рассчитывается показатель ROI аттестации?',
+    opts:[
+      'Затраты ÷ Численность работников',
+      'Экономический эффект × Затраты',
+      '(Экономический эффект − Затраты) ÷ Затраты × 100 %',
+      'Затраты ÷ Экономический эффект × 100 %'
+    ],
+    correct:2,
+    ex:'ROI показывает отдачу от вложений: (эффект − затраты) ÷ затраты × 100 %. Отрицательное значение — сигнал пересмотреть процедуру.' }
+];
+
+(function buildEcon(){
+  const box = document.getElementById('econGame');
+  const solved = new Array(econData.length).fill(false);
+  let solvedCount = 0;
+
+  econData.forEach((item, qi) => {
+    const card = document.createElement('div');
+    card.className = 'tf-item';
+    card.innerHTML = '<p><b>' + (qi+1) + '.</b> ' + item.q + '</p>';
+    const opts = document.createElement('div');
+    opts.className = 'opts';
+    const fb = document.createElement('div');
+    fb.className = 'fb';
+
+    item.opts.forEach((text, oi) => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.textContent = text;
+      b.addEventListener('click', () => {
+        if(solved[qi]) return;
+        const correct = (oi === item.correct);
+        card.querySelectorAll('.opt').forEach(x => x.classList.remove('active-ok','active-bad'));
+        b.classList.add(correct ? 'active-ok' : 'active-bad');
+        fb.textContent = (correct ? '✓ Верно! ' : '✗ Неверно. ') + item.ex;
+        fb.className = 'fb ' + (correct ? 'ok' : 'bad');
+        if(correct){
+          solved[qi] = true; solvedCount++;
+          card.querySelectorAll('.opt').forEach(x => x.disabled = true);
+          if(solvedCount === econData.length) setProgress('econ', true);
+        }
+      });
+      opts.appendChild(b);
+    });
+
+    card.appendChild(opts);
+    card.appendChild(fb);
+    box.appendChild(card);
+  });
+})();
+
+/* =========================================================
+   ЗАДАНИЕ 3. ПСИХОЛОГИЧЕСКИЙ АСПЕКТ
+   ========================================================= */
+const psyData = [
+  { t:'Учёт индивидуальных особенностей и уровня тревожности работника', ok:true },
+  { t:'Проведение аттестации без предупреждения, «чтобы застать врасплох»', ok:false },
+  { t:'Конструктивная обратная связь по итогам аттестации', ok:true },
+  { t:'Публичное сравнение сотрудников и наказание «худших»', ok:false },
+  { t:'Заблаговременное ознакомление работников с критериями оценки', ok:true },
+  { t:'Использование аттестации как инструмента личных счётов руководителя', ok:false }
+];
+
+const psySelected = new Set();
+(function buildPsy(){
+  const box = document.getElementById('psyChips');
+  psyData.forEach((c, i) => {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.dataset.i = i;
+    b.textContent = c.t;
+    b.addEventListener('click', () => {
+      if(psySelected.has(i)) psySelected.delete(i); else psySelected.add(i);
+      b.classList.toggle('active-ok', psySelected.has(i));
+      b.classList.remove('active-bad','miss');
+    });
+    box.appendChild(b);
+  });
+})();
+
+document.getElementById('psyReset').addEventListener('click', () => {
+  psySelected.clear();
+  document.querySelectorAll('#psyChips .chip').forEach(b => { b.className = 'chip'; });
+  document.getElementById('psyFb').textContent = '';
+});
+
+document.getElementById('psyCheck').addEventListener('click', () => {
+  let allCorrect = true;
+  psyData.forEach((c, i) => {
+    const b = document.querySelector('#psyChips .chip[data-i="' + i + '"]');
+    const sel = psySelected.has(i);
+    b.classList.remove('active-ok','active-bad','miss');
+    if(c.ok && sel) b.classList.add('active-ok');
+    else if(c.ok && !sel){ b.classList.add('miss'); allCorrect = false; }
+    else if(!c.ok && sel){ b.classList.add('active-bad'); allCorrect = false; }
+  });
+  const fb = document.getElementById('psyFb');
+  if(allCorrect){
+    fb.textContent = '✓ Отлично! Все верные утверждения выбраны, ошибочные не отмечены.';
+    fb.className = 'fb ok';
+    setProgress('psy', true);
+  } else {
+    fb.textContent = '✗ Пока не всё верно: зелёным отмечены правильные выборы, пунктиром — пропущенные верные утверждения, красным — ошибочные. Попробуйте ещё раз.';
+    fb.className = 'fb bad';
+  }
+});
+
+/* =========================================================
+   ЗАДАНИЕ 4. ПРАВОВОЙ АСПЕКТ — порядок этапов
+   ========================================================= */
+const lawSteps = [
+  'Принятие локального нормативного акта (Положения об аттестации) и ознакомление с ним работников под подпись',
+  'Формирование аттестационной комиссии и утверждение графика аттестации',
+  'Подготовка документов: отзыв (характеристика) на работника, аттестационный лист',
+  'Проведение заседания комиссии и оценка соответствия работника',
+  'Оформление решения комиссии протоколом и ознакомление работника с результатами',
+  'Принятие кадрового решения: обучение, перевод или расторжение договора при несоответствии'
+];
+const lawOrderDisplay = [2, 0, 4, 1, 5, 3];
+let lawPicked = [];
+
+(function buildLaw(){
+  const box = document.getElementById('lawList');
+  lawOrderDisplay.forEach(idx => {
+    const el = document.createElement('div');
+    el.className = 'order-item';
+    el.dataset.idx = idx;
+    el.innerHTML = '<span class="idx">–</span><span>' + lawSteps[idx] + '</span>';
+    el.addEventListener('click', () => {
+      if(el.classList.contains('right')) return;
+      const pos = lawPicked.indexOf(idx);
+      if(pos >= 0) lawPicked.splice(pos, 1);
+      else lawPicked.push(idx);
+      renderLawOrder();
+    });
+    box.appendChild(el);
+  });
+})();
+
+function renderLawOrder(){
+  document.querySelectorAll('#lawList .order-item').forEach(el => {
+    const idx = +el.dataset.idx;
+    const pos = lawPicked.indexOf(idx);
+    el.classList.remove('picked','right','wrong');
+    if(pos >= 0){
+      el.classList.add('picked');
+      el.querySelector('.idx').textContent = pos + 1;
+    } else {
+      el.querySelector('.idx').textContent = '–';
+    }
+  });
+}
+
+document.getElementById('lawReset').addEventListener('click', () => {
+  lawPicked = [];
+  renderLawOrder();
+  document.getElementById('lawFb').textContent = '';
+});
+
+document.getElementById('lawCheck').addEventListener('click', () => {
+  const fb = document.getElementById('lawFb');
+  if(lawPicked.length < lawSteps.length){
+    fb.textContent = 'Отметьте все ' + lawSteps.length + ' этапов по порядку.';
+    fb.className = 'fb bad';
+    return;
+  }
+  let correct = true;
+  document.querySelectorAll('#lawList .order-item').forEach(el => {
+    const idx = +el.dataset.idx;
+    const pos = lawPicked.indexOf(idx);
+    el.classList.remove('picked','right','wrong');
+    if(pos === idx){ el.classList.add('right'); }
+    else { el.classList.add('wrong'); correct = false; }
+  });
+  if(correct){
+    fb.textContent = '✓ Верно! Порядок этапов восстановлен правильно — именно так процедура будет законной.';
+    fb.className = 'fb ok';
+    setProgress('law', true);
+  } else {
+    fb.textContent = '✗ Порядок нарушен. Красным отмечены этапы, стоящие не на своём месте. Попробуйте ещё раз.';
+    fb.className = 'fb bad';
+  }
+});
+
+/* =========================================================
+   ИТОГОВЫЙ ТЕСТ (10 вопросов, проходной балл 8)
+   ========================================================= */
+const testData = [
+  { q:'Аттестация персонала — это:',
+    opts:['Оценка условий труда на рабочих местах',
+          'Оценка соответствия работника требованиям занимаемой должности',
+          'Процедура сокращения штата',
+          'Проверка финансовой отчётности организации'],
+    correct:1 },
+  { q:'Какой документ определяет порядок проведения аттестации в организации?',
+    opts:['Только Трудовой кодекс РФ, где описаны все детали процедуры',
+          'Локальный нормативный акт — Положение об аттестации',
+          'Устное распоряжение руководителя',
+          'График отпусков'],
+    correct:1 },
+  { q:'Производственный аспект аттестации включает:',
+    opts:['Оценку качества и объёма работ, соблюдение технологий и охраны труда',
+          'Расчёт рентабельности продукции',
+          'Оценку психологического климата в коллективе',
+          'Проверку учредительных документов'],
+    correct:0 },
+  { q:'Что относится к экономическим результатам аттестации?',
+    opts:['Рост конфликтности в коллективе',
+          'Снижение потерь и обоснованное планирование фонда оплаты труда',
+          'Увеличение текучести кадров',
+          'Сокращение числа обученных сотрудников'],
+    correct:1 },
+  { q:'Психологически грамотная организация аттестации предполагает:',
+    opts:['Внезапность и стресс как способ мотивации',
+          'Публичное обсуждение недостатков работника',
+          'Предварительное ознакомление с критериями и конструктивную обратную связь',
+          'Полный отказ от обратной связи'],
+    correct:2 },
+  { q:'Неудовлетворительный результат аттестации даёт работодателю право:',
+    opts:['Уволить работника без соблюдения процедуры',
+          'Расторгнуть трудовой договор по п. 3 ч. 1 ст. 81 ТК РФ при строгом соблюдении процедуры',
+          'Лишить работника заработной платы за прошлый месяц',
+          'Перевести на нижеоплачиваемую должность без согласия работника'],
+    correct:1 },
+  { q:'Кто обычно входит в состав аттестационной комиссии?',
+    opts:['Только руководитель организации',
+          'Только представитель профсоюза',
+          'Представители руководства, специалисты, кадровая служба, при необходимости — профсоюз',
+          'Только внешние аудиторы'],
+    correct:2 },
+  { q:'Специальная оценка условий труда (СОУТ) и аттестация персонала — это:',
+    opts:['Одна и та же процедура',
+          'Разные процедуры: СОУТ оценивает условия труда, аттестация персонала — работника',
+          'Процедуры, которые проводятся раз в 10 лет',
+          'Процедуры, не регулируемые законодательством'],
+    correct:1 },
+  { q:'В какой срок работник вправе обратиться в суд по спору об увольнении по результатам аттестации?',
+    opts:['Один месяц со дня вручения копии приказа об увольнении',
+          'Три месяца со дня, когда узнал о нарушении права',
+          'Один год со дня увольнения',
+          'Срок не ограничен'],
+    correct:0 },
+  { q:'Какое из перечисленных нарушений может привести к отмене результатов аттестации?',
+    opts:['Ознакомление работника с Положением об аттестации под подпись',
+          'Участие представителя профсоюза в работе комиссии',
+          'Отсутствие ознакомления работника с отзывом и аттестационным листом',
+          'Соблюдение сроков уведомления о проведении аттестации'],
+    correct:2 }
+];
+
+function renderTest(){
+  document.getElementById('testForm').innerHTML = testData.map((q, i) =>
+    '<div class="q"><p>' + (i+1) + '. ' + q.q + '</p>' +
+      q.opts.map((o, oi) =>
+        '<label class="opt-radio"><input type="radio" name="q' + i + '" value="' + oi + '"><span>' + o + '</span></label>'
+      ).join('') +
+    '</div>'
+  ).join('');
+  document.getElementById('testResult').innerHTML = '';
+}
+
+document.getElementById('testCheck').addEventListener('click', () => {
+  let score = 0, unanswered = 0;
+  testData.forEach((q, i) => {
+    const sel = document.querySelector('input[name="q' + i + '"]:checked');
+    if(!sel){ unanswered++; return; }
+    if(+sel.value === q.correct) score++;
+  });
+
+  const res = document.getElementById('testResult');
+  if(unanswered){
+    res.innerHTML = '<div class="res res-bad">Ответьте на все вопросы. Не отвечено: ' + unanswered + '.</div>';
+    return;
+  }
+
+  document.querySelectorAll('.q').forEach((qEl, i) => {
+    qEl.querySelectorAll('label.opt-radio').forEach((lab, oi) => {
+      lab.classList.remove('right','wrong');
+      if(oi === testData[i].correct) lab.classList.add('right');
+    });
+  });
+
+  const passed = score >= 8;
+  res.innerHTML = '<div class="res ' + (passed ? 'res-ok' : 'res-bad') + '">' +
+    'Ваш результат: ' + score + ' из ' + testData.length + '. ' +
+    (passed ? 'Тест пройден ✓ Сертификат разблокирован.' : 'Для зачёта нужно не менее 8 правильных ответов. Попробуйте ещё раз.') +
+    '</div>';
+  if(passed) setProgress('test', true);
+});
+
+document.getElementById('testReset').addEventListener('click', renderTest);
+renderTest();
+
+/* =========================================================
+   СКАНВОРД
+   ========================================================= */
+const CROSS = {
+  cols: 10, rows: 8,
+  words: [
+    { n:1, dir:'across', r:0, c:0, ans:'АТТЕСТАЦИЯ' },
+    { n:1, dir:'down',   r:0, c:0, ans:'АНАЛИЗ' },
+    { n:2, dir:'down',   r:0, c:1, ans:'ТЕСТ' },
+    { n:3, dir:'down',   r:0, c:4, ans:'СИСТЕМА' },
+    { n:4, dir:'down',   r:0, c:8, ans:'ИТОГ' },
+    { n:5, dir:'across', r:3, c:2, ans:'МЕТОД' },
+    { n:6, dir:'across', r:7, c:0, ans:'ОЦЕНКА' }
+  ]
+};
+
+(function buildCrossword(){
+  const grid = document.getElementById('cwGrid');
+  const letters = {};
+  const numbers = {};
+
+  CROSS.words.forEach(w => {
+    for(let i = 0; i < w.ans.length; i++){
+      const r = (w.dir === 'across') ? w.r : w.r + i;
+      const c = (w.dir === 'across') ? w.c + i : w.c;
+      letters[r + '-' + c] = w.ans[i];
+    }
+    numbers[w.r + '-' + w.c] = w.n;
+  });
+
+  grid.style.gridTemplateColumns = 'repeat(' + CROSS.cols + ', var(--cw))';
+
+  for(let r = 0; r < CROSS.rows; r++){
+    for(let c = 0; c < CROSS.cols; c++){
+      const key = r + '-' + c;
+      const cell = document.createElement('div');
+      cell.className = 'cw-cell';
+      if(letters[key]){
+        cell.classList.add('open');
+        if(numbers[key]){
+          const num = document.createElement('span');
+          num.className = 'cw-num';
+          num.textContent = numbers[key];
+          cell.appendChild(num);
+        }
+        const inp = document.createElement('input');
+        inp.maxLength = 1;
+        inp.dataset.letter = letters[key];
+        inp.addEventListener('input', e => {
+          e.target.value = e.target.value.toUpperCase().replace(/[^А-ЯЁ]/g, '');
+          e.target.classList.remove('ok','bad');
+        });
+        cell.appendChild(inp);
+      } else {
+        cell.classList.add('block');
+      }
+      grid.appendChild(cell);
+    }
+  }
+})();
+
+document.getElementById('cwCheck').addEventListener('click', () => {
+  const inputs = [...document.querySelectorAll('#cwGrid input')];
+  let correct = 0;
+  inputs.forEach(i => {
+    const v = i.value.trim().toUpperCase();
+    i.classList.remove('ok','bad');
+    if(v === i.dataset.letter){ i.classList.add('ok'); correct++; }
+    else if(v) i.classList.add('bad');
+  });
+  const fb = document.getElementById('cwFb');
+  if(correct === inputs.length){
+    fb.textContent = '✓ Сканворд решён полностью! Отличная работа.';
+    fb.className = 'fb ok';
+    setProgress('crossword', true);
+  } else {
+    fb.textContent = 'Верно заполнено ' + correct + ' из ' + inputs.length + ' клеток. Проверьте выделенные красным.';
+    fb.className = 'fb bad';
+  }
+});
+
+document.getElementById('cwShow').addEventListener('click', () => {
+  document.querySelectorAll('#cwGrid input').forEach(i => {
+    i.value = i.dataset.letter;
+    i.classList.remove('bad');
+    i.classList.add('ok');
+  });
+  const fb = document.getElementById('cwFb');
+  fb.textContent = 'Ответы показаны. Ознакомьтесь с правильными вариантами и запомните их.';
+  fb.className = 'fb';
+});
+
+document.getElementById('cwClear').addEventListener('click', () => {
+  document.querySelectorAll('#cwGrid input').forEach(i => {
+    i.value = '';
+    i.classList.remove('ok','bad');
+  });
+  document.getElementById('cwFb').textContent = '';
+});
+
+/* =========================================================
+   СОПОСТАВЛЕНИЕ
+   ========================================================= */
+const matchCats = [
+  { id:'prod', name:'Производственный' },
+  { id:'econ', name:'Экономический' },
+  { id:'psy',  name:'Психологический' },
+  { id:'law',  name:'Правовой' }
+];
+
+const matchItems = [
+  { id:1, text:'Соответствие качества и объёма продукции установленным нормативам', cat:'prod' },
+  { id:2, text:'Освоение нового оборудования и соблюдение технологической дисциплины', cat:'prod' },
+  { id:3, text:'Сопоставление затрат на процедуру с приростом производительности труда', cat:'econ' },
+  { id:4, text:'Обоснованное планирование фонда оплаты труда по итогам оценки', cat:'econ' },
+  { id:5, text:'Снижение тревожности работников и конструктивная обратная связь', cat:'psy' },
+  { id:6, text:'Ознакомление работника с Положением об аттестации под подпись', cat:'law' }
+];
+
+const assignments = {};
+let selectedItem = null;
+
+function renderMatch(){
+  const itemsBox = document.getElementById('matchItems');
+  itemsBox.innerHTML = '';
+  matchItems.forEach(it => {
+    const el = document.createElement('div');
+    el.className = 'm-item';
+    el.dataset.id = it.id;
+    if(selectedItem === it.id) el.classList.add('sel');
+    const catName = assignments[it.id]
+      ? (matchCats.find(c => c.id === assignments[it.id]) || {}).name
+      : '';
+    el.innerHTML = '<span>' + it.text + '</span>' +
+      (catName ? '<span class="assigned">' + catName + '</span>' : '');
+    el.addEventListener('click', () => {
+      if(el.classList.contains('right')) return;
+      if(assignments[it.id]){
+        delete assignments[it.id];
+        renderMatch();
+        return;
+      }
+      selectedItem = (selectedItem === it.id) ? null : it.id;
+      renderMatch();
+    });
+    itemsBox.appendChild(el);
+  });
+
+  const catsBox = document.getElementById('matchCats');
+  catsBox.innerHTML = '';
+  matchCats.forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'm-cat';
+    el.textContent = c.name;
+    el.addEventListener('click', () => {
+      if(selectedItem === null) return;
+      assignments[selectedItem] = c.id;
+      selectedItem = null;
+      renderMatch();
+    });
+    catsBox.appendChild(el);
+  });
+}
+renderMatch();
+
+document.getElementById('matchReset').addEventListener('click', () => {
+  Object.keys(assignments).forEach(k => delete assignments[k]);
+  selectedItem = null;
+  renderMatch();
+  document.getElementById('matchFb').textContent = '';
+});
+
+document.getElementById('matchCheck').addEventListener('click', () => {
+  const fb = document.getElementById('matchFb');
+  if(Object.keys(assignments).length < matchItems.length){
+    fb.textContent = 'Сопоставьте все ' + matchItems.length + ' утверждений с аспектами.';
+    fb.className = 'fb bad';
+    return;
+  }
+  let correct = true;
+  document.querySelectorAll('#matchItems .m-item').forEach(el => {
+    const id = +el.dataset.id;
+    const item = matchItems.find(i => i.id === id);
+    el.classList.remove('right','wrong');
+    if(assignments[id] === item.cat) el.classList.add('right');
+    else { el.classList.add('wrong'); correct = false; }
+  });
+  if(correct){
+    fb.textContent = '✓ Все утверждения сопоставлены верно! Вы хорошо различаете аспекты аттестации.';
+    fb.className = 'fb ok';
+    setProgress('match', true);
+  } else {
+    fb.textContent = '✗ Есть ошибки: красным отмечены неверно сопоставленные утверждения. Попробуйте ещё раз.';
+    fb.className = 'fb bad';
+  }
+});
+
+/* =========================================================
+   СЕРТИФИКАТ: скачивание PNG (без внешних библиотек)
+   ========================================================= */
+document.getElementById('certName').addEventListener('input', e => {
+  const val = e.target.value.trim() || 'Николаева Дарья, М-31';
+  document.getElementById('certNameView').textContent = val;
+});
+
+document.getElementById('certPng').addEventListener('click', () => {
+  const el = document.getElementById('cert-preview');
+  const rect = el.getBoundingClientRect();
+  const W = Math.round(rect.width);
+  const H = Math.round(rect.width / 1.414);
+
+  const canvas = document.createElement('canvas');
+  canvas.width = W * 2;
+  canvas.height = H * 2;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(2, 2);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.strokeStyle = '#7cc1ec';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(6, 6, W-12, H-12);
+  ctx.strokeStyle = '#a3d3f0';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(12, 12, W-24, H-24);
+
+  ctx.textAlign = 'center';
+
+  ctx.fillStyle = '#0b7fc4';
+  ctx.font = 'bold 11px Arial';
+  ctx.fillText('ЭЛЕКТРОННЫЙ ОБРАЗОВАТЕЛЬНЫЙ РЕСУРС', W/2, H*0.14);
+
+  ctx.fillStyle = '#062c44';
+  ctx.font = 'bold 36px Arial';
+  ctx.fillText('СЕРТИФИКАТ', W/2, H*0.24);
+
+  ctx.strokeStyle = '#7cc1ec';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(W/2 - 80, H*0.28);
+  ctx.lineTo(W/2 + 80, H*0.28);
+  ctx.stroke();
+
+  ctx.fillStyle = '#1f5273';
+  ctx.font = '13px Arial';
+  ctx.fillText('настоящим подтверждается, что', W/2, H*0.36);
+
+  const name = (document.getElementById('certName').value.trim() || 'Николаева Дарья, М-31');
+  ctx.fillStyle = '#06436b';
+  ctx.font = 'bold 22px Arial';
+  ctx.fillText(name, W/2, H*0.45);
+
+  ctx.fillStyle = '#1f5273';
+  ctx.font = '12px Arial';
+  ctx.fillText('успешно прошёл(ла) электронный образовательный ресурс по теме', W/2, H*0.52);
+
+  ctx.fillStyle = '#062c44';
+  ctx.font = 'bold 13px Arial';
+  const topicLines = [
+    '«Производственные, экономические, психологические',
+    'и правовые аспекты аттестации персонала»'
+  ];
+  topicLines.forEach((line, i) => ctx.fillText(line, W/2, H*0.58 + i*16));
+
+  ctx.fillStyle = '#1f5273';
+  ctx.font = '11px Arial';
+  ctx.fillText('и успешно выполнил(а) итоговый тест по материалу курса', W/2, H*0.70);
+
+  const bottomY = H - 28;
+  ctx.strokeStyle = '#7cc1ec';
+  ctx.beginPath();
+  ctx.moveTo(20, bottomY);
+  ctx.lineTo(W*0.35, bottomY);
+  ctx.moveTo(W*0.65, bottomY);
+  ctx.lineTo(W-20, bottomY);
+  ctx.stroke();
+
+  ctx.fillStyle = '#1f5273';
+  ctx.font = '10px Arial';
+  ctx.textAlign = 'left';
+  ctx.fillText('Автор ЭОР: Николаева Дарья, М-31', 20, bottomY + 12);
+  ctx.textAlign = 'right';
+  const dateText = document.getElementById('certDate').textContent || '';
+  ctx.fillText(dateText, W-20, bottomY + 12);
+
+  ctx.beginPath();
+  ctx.strokeStyle = '#7cc1ec';
+  ctx.lineWidth = 2;
+  ctx.arc(W/2, bottomY - 2, 22, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.fillStyle = '#0b7fc4';
+  ctx.font = 'bold 9px Arial';
+  ctx.textAlign = 'center';
+  ctx.fillText('ЭОР', W/2, bottomY - 4);
+  ctx.fillText('ПОДТВЕРЖДЕНО', W/2, bottomY + 6);
+
+  const link = document.createElement('a');
+  link.download = 'sertifikat-attestaciya-personala.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+});
+</script>
+</body>
+</html>
